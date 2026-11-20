@@ -52,7 +52,7 @@
     fetch('https://n8n.genleadsagency.com/webhook/genleads-website-audit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
       body: JSON.stringify({ name: email, email, business: '', whatsapp: '', industry: '', problems: [], hasWebsite: '', site: '', adBudget: '', qualified: false, source: 'genleadsagency.com' + location.pathname, submittedAt: new Date().toISOString() }) }).catch(() => {});
     const text = encodeURIComponent(`Hi GenLeads, please add me to your updates: ${input.value.trim()}`);
-    window.open(`https://wa.me/919442666986?text=${text}`, '_blank', 'noopener');
+    window.open(`https://wa.me/918667480588?text=${text}`, '_blank', 'noopener');
     msg.textContent = 'Opening WhatsApp to confirm your signup.';
   });
 })();

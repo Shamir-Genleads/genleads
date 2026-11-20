@@ -171,7 +171,7 @@ async function submit() {
   const problems = d.problems && d.problems.length ? d.problems.join(', ') : 'your services';
   const adLine = d.needAds === 'Yes' ? `My monthly ad budget is ${d.adBudget}.` : "I don't need advertising right now.";
   const text = `Hi GenLeads, I'm ${d.name} from ${d.business}. I'm interested in ${problems}. ${adLine}`;
-  location.href = 'https://wa.me/919442666986?text=' + encodeURIComponent(text);
+  location.href = 'https://wa.me/918667480588?text=' + encodeURIComponent(text);
 }
 
 loadDraft();
