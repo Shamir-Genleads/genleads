@@ -11,6 +11,7 @@
 
 ## Products
 - [GenCRM](https://www.genleadsagency.com/products): a ready-made CRM for businesses that sell on WhatsApp. Chats and website enquiries become leads, with a pipeline, follow-ups, booking reminders, staff visits and reports. Free for 100 leads; Starter ₹499, Pro ₹1,499 (adds the WhatsApp Inbox), Business ₹2,999 and Agency ₹4,999 a month. Sign up: https://crm.genleadsagency.com/sign-up
+- [GenFlow](https://www.genleadsagency.com/products/genflow): Instagram comment to DM automation for creators and businesses. Someone comments a word on a post or reel and gets a link or PDF in a DM, with a follow check, email capture, multi-step conversations and analytics. Uses the official Instagram API. Free for 1,000 DMs a month; Starter ₹499, Pro ₹1,499 and Agency ₹2,999 a month. Sign up: https://flow.genleadsagency.com/login#signup
 
 ## How it works
 Free 30-minute audit on Google Meet, then system design, build, testing and launch in 7 to 10 days, followed by ongoing improvement. Details: [How it works](https://www.genleadsagency.com/how-it-works).

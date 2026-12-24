@@ -1,6 +1,11 @@
 /* Products page: GenCRM */
 .pr-hero .p-hero-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 4vw, 64px); }
 .pr-hero h1 { font-size: clamp(42px, 5vw, 74px); }
+.pr-switch { display: inline-flex; gap: 4px; margin-bottom: 30px; padding: 4px; border-radius: 980px; border: 1px solid rgba(255,255,255,.18); }
+.pr-switch a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 980px; font-size: 15px; font-weight: 600; color: var(--on-dark-muted); transition: color .2s, background-color .2s; }
+.pr-switch a:hover { color: #fff; }
+.pr-switch a[aria-current] { background: rgba(255,255,255,.14); color: #fff; }
+.pr-switch a:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
 .pr-logo { display: flex; width: fit-content; margin-left: -.22em; align-items: center; gap: .3em; margin-bottom: 26px; font-family: var(--body); font-size: 30px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: #fff; }
 .pr-logo b { color: var(--mint); font-weight: 800; }
 .pr-logo i { width: 1.65em; height: 1.65em; background: linear-gradient(135deg, #5EEAA8, #2FC787); -webkit-mask: url(/images/products/gencrm-mark.png) center / contain no-repeat; mask: url(/images/products/gencrm-mark.png) center / contain no-repeat; }
