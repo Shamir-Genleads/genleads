@@ -9,6 +9,9 @@
 - [Reputation Management](https://www.genleadsagency.com/services/reputation-management): review requests to every customer at the right moment; 4-5 star ratings are sent to Google, lower ratings reach the owner privately; AI-drafted review replies.
 - [Website Development](https://www.genleadsagency.com/services/website-development): fast, mobile-first business websites with AI chat, WhatsApp replies, booking and CRM connected, plus SEO from day one. Live in 1 to 2 weeks.
 
+## Products
+- [GenCRM](https://www.genleadsagency.com/products): a ready-made CRM for businesses that sell on WhatsApp. Chats and website enquiries become leads, with a pipeline, follow-ups, booking reminders, staff visits and reports. Free for 100 leads; Starter ₹499, Pro ₹1,499 (adds the WhatsApp Inbox), Business ₹2,999 and Agency ₹4,999 a month. Sign up: https://crm.genleadsagency.com/sign-up
+
 ## How it works
 Free 30-minute audit on Google Meet, then system design, build, testing and launch in 7 to 10 days, followed by ongoing improvement. Details: [How it works](https://www.genleadsagency.com/how-it-works).
 
