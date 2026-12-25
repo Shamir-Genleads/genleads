@@ -51,3 +51,8 @@
   .duo-phone { width: 40%; right: 10px; border-width: 5px; border-radius: 22px; }
   .pr-hero .actions .btn { flex: 1; }
 }
+
+/* GenCRM: five plans, the three for one business above the two for agencies */
+@media (min-width: 981px) { .plans-five { grid-template-columns: repeat(6, minmax(0, 1fr)); } .plans-five > .plan { grid-column: span 2; } .plans-five > .plan-wide { grid-column: span 3; } }
+@media (min-width: 641px) and (max-width: 980px) { .plans-five > .plan-best { grid-column: 1 / -1; } }
+.plans-five .plan-wide .plan-price { white-space: normal; }
