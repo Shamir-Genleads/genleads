@@ -56,3 +56,9 @@
 @media (min-width: 981px) { .plans-five { grid-template-columns: repeat(6, minmax(0, 1fr)); } .plans-five > .plan { grid-column: span 2; } .plans-five > .plan-wide { grid-column: span 3; } }
 @media (min-width: 641px) and (max-width: 980px) { .plans-five > .plan-best { grid-column: 1 / -1; } }
 .plans-five .plan-wide .plan-price { white-space: normal; }
+
+/* Kinds of business: the pages each one has, under a line */
+#business .big-p { max-width: 44em; }
+#business .feat-grid { margin-top: 36px; }
+#business .feat { display: flex; flex-direction: column; }
+.feat .feat-pages { margin-top: auto; padding-top: 14px; color: #0A7D4F; font-weight: 600; font-size: 14.5px; }
