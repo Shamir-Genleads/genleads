@@ -85,21 +85,25 @@ if (track) {
   const sync = () => {
     clearInterval(timer);
     timer = null;
-    if (!wide.matches || reduce) { track.style.transform = ''; return; }
+    if (!wide.matches) { track.style.transform = ''; return; }
     show(i);
-    if (visible && !held) timer = setInterval(() => show((i + 1) % cards.length), 3000);
+    if (visible && !held && !reduce) timer = setInterval(() => show((i + 1) % cards.length), 3000);
   };
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }, { threshold: 0.4 }).observe(vp);
   addEventListener('resize', sync);
   // Tabbing to a link makes the browser scroll this box, which would push the cards off-centre
-  vp.addEventListener('scroll', () => { if (wide.matches && !reduce) vp.scrollLeft = 0; });
-  // Hold still while someone is reading or using a card
+  vp.addEventListener('scroll', () => { if (wide.matches) vp.scrollLeft = 0; });
+  // Side buttons: move one card, then auto-play counts its 3 seconds again
+  vp.querySelectorAll('.sys-arrow').forEach((b) => b.addEventListener('click', () => {
+    i = (i + Number(b.dataset.dir) + cards.length) % cards.length;
+    sync();
+  }));
+  // Hold still while someone is on a card with the keyboard
   const hold = (on) => { held = on; sync(); };
-  vp.addEventListener('mouseenter', () => hold(true));
-  vp.addEventListener('mouseleave', () => hold(false));
   vp.addEventListener('focusin', (e) => {
     const n = cards.indexOf(e.target.closest('.sys-card'));
-    if (n >= 0) i = n;
+    if (n < 0 || !e.target.matches(':focus-visible')) return;
+    i = n;
     hold(true);
   });
   vp.addEventListener('focusout', () => hold(false));
