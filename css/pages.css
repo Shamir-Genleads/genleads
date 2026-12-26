@@ -9,7 +9,7 @@
 .crumbs b { color: var(--on-dark); font-weight: 500; }
 
 /* Live inbox visual */
-.inbox { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 28px; padding: 22px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 40px 90px -30px rgba(0,0,0,.6); }
+.inbox { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 28px; padding: 22px; box-shadow: 0 40px 90px -30px rgba(0,0,0,.6); }
 .inbox-head { display: flex; justify-content: space-between; align-items: center; padding: 4px 6px 16px; }
 .inbox-head b { font-family: var(--display); font-size: 17px; color: #fff; }
 .inbox-head span { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--mint); }
@@ -106,7 +106,7 @@
 .ba thead th:first-child { background: var(--tint); }
 
 /* CRM hero: pipeline with a card travelling New -> Won */
-.pipe { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 28px; padding: 20px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 40px 90px -30px rgba(0,0,0,.6); }
+.pipe { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 28px; padding: 20px; box-shadow: 0 40px 90px -30px rgba(0,0,0,.6); }
 .pipe-head { display: flex; justify-content: space-between; align-items: center; padding: 2px 4px 14px; }
 .pipe-head b { font-family: var(--display); font-size: 17px; color: #fff; }
 .pipe-head span { font-size: 12px; font-weight: 600; color: var(--forest); background: var(--mint); padding: 4px 10px; border-radius: 8px; }

@@ -24,6 +24,7 @@
       "@type": "Organization",
       "@id": "https://www.genleadsagency.com/#organization",
       "name": "GenLeads",
+      "logo": { "@type": "ImageObject", "url": "https://www.genleadsagency.com/images/logo/logo-mark.png", "width": 512, "height": 512 },
       "url": "https://www.genleadsagency.com/",
       "email": "shamir@genleadsagency.com",
       "telephone": "+91-8667480588",
@@ -64,6 +65,7 @@
       "@type": "ProfessionalService",
       "@id": "https://www.genleadsagency.com/#business",
       "name": "GenLeads",
+      "image": "https://www.genleadsagency.com/images/og-image.jpg",
       "description": "AI automation agency: instant AI lead response on WhatsApp, Instagram, email and website forms, custom CRM, invoice and payment automation, reputation management and websites.",
       "url": "https://www.genleadsagency.com/",
       "telephone": "+91-8667480588",
@@ -97,35 +99,35 @@
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Speed to Lead AI Chatbot"
+              "name": "Speed to Lead AI Chatbot", "url": "https://www.genleadsagency.com/services/speed-to-lead"
             }
           },
           {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Custom CRM"
+              "name": "Custom CRM", "url": "https://www.genleadsagency.com/services/custom-crm"
             }
           },
           {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Invoice and Payment Automation"
+              "name": "Invoice and Payment Automation", "url": "https://www.genleadsagency.com/services/process-automation"
             }
           },
           {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Reputation Management"
+              "name": "Reputation Management", "url": "https://www.genleadsagency.com/services/reputation-management"
             }
           },
           {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Website Development"
+              "name": "Website Development", "url": "https://www.genleadsagency.com/services/website-development"
             }
           }
         ]
@@ -145,6 +147,7 @@
       "@type": "FAQPage",
       "@id": "https://www.genleadsagency.com/#faq",
       "mainEntity": [
+        {"@type": "Question", "name": "What does GenLeads do?", "acceptedAnswer": {"@type": "Answer", "text": "GenLeads is an AI automation agency in Tamil Nadu, India, founded by Mohamed Shamir. We build AI agents that answer every lead in under 60 seconds, custom CRMs, invoice and payment automation, review collection and websites, for businesses in India, the UAE and other countries."}},
         {
           "@type": "Question",
           "name": "How much does it cost?",
@@ -190,8 +193,12 @@
   ]
 }
   </script>
+  <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="/images/logo/icon-192.png?v=2" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
   <link rel="stylesheet" href="/css/fonts.css?v=6dadd42c">
-  <link rel="stylesheet" href="/css/style.css?v=59313f87">
+  <link rel="stylesheet" href="/css/style.css?v=a900aa78">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-WBE9D7F79F"></script>
 <script>
@@ -240,7 +247,6 @@ src="https://www.facebook.com/tr?id=1421919389379591&ev=PageView&noscript=1"
     </nav>
     <a href="/audit" class="btn btn-sm">Book free audit</a>
   </div>
-  <div class="scroll-progress" id="scrollProg"></div>
 </header>
 
 <div class="bg-fx" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><span class="dots"></span></div>
@@ -250,10 +256,6 @@ src="https://www.facebook.com/tr?id=1421919389379591&ev=PageView&noscript=1"
   <section class="hero dark" id="top">
     <div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
     <div class="grid-lines" aria-hidden="true"></div>
-    <canvas class="hero-particles" id="particles" aria-hidden="true"></canvas>
-    <div class="hero-spot" id="heroSpot" aria-hidden="true"></div>
-    <div class="beam" aria-hidden="true"></div>
-    <div class="grain" aria-hidden="true"></div>
 
     <div class="wrap hero-grid">
       <div class="hero-copy">
@@ -556,6 +558,7 @@ src="https://www.facebook.com/tr?id=1421919389379591&ev=PageView&noscript=1"
         <h2 class="split">Questions? <em>Answers.</em></h2>
       </div>
       <div class="faq">
+        <details><summary>What does GenLeads do?</summary><p>GenLeads is an AI automation agency in Tamil Nadu, India, founded by Mohamed Shamir. We build AI agents that answer every lead in under 60 seconds, custom CRMs, invoice and payment automation, review collection and websites, for businesses in India, the UAE and other countries.</p></details>
         <details><summary>How much does it cost?</summary><p>Every business is different, so pricing depends on what we build. You'll get a clear, fixed quote after your free audit, with no surprises.</p></details>
         <details><summary>How long until it's live?</summary><p>Most systems go live in 7 to 10 days after the audit.</p></details>
         <details><summary>Will it replace my staff?</summary><p>No. It takes the repetitive work off their plate so they can spend time on customers and work that needs a human.</p></details>
@@ -571,10 +574,6 @@ src="https://www.facebook.com/tr?id=1421919389379591&ev=PageView&noscript=1"
       <div class="cta dark live">
         <div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
         <div class="grid-lines" aria-hidden="true"></div>
-        <canvas class="fx-particles" aria-hidden="true"></canvas>
-    <div class="fx-spot" aria-hidden="true"></div>
-    <div class="beam" aria-hidden="true"></div>
-        <div class="grain" aria-hidden="true"></div>
         <h2 class="split">Stop doing it manually. <em>Let the system do it.</em></h2>
         <p class="lead">Book a free 30-minute audit and see exactly what GenLeads can take off your plate.</p>
         <div class="actions center-actions">
@@ -642,11 +641,7 @@ src="https://www.facebook.com/tr?id=1421919389379591&ev=PageView&noscript=1"
   <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.7.5-.1 1.700-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM12 0a12 12 0 0 0-10.3 18L0 24l6.2-1.6A12 12 0 1 0 12 0z"/></svg>
 </a>
 
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
-<script defer src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script defer src="/js/main.js?v=fc0417f3"></script>
-<script defer src="/js/fx.js?v=9df85182"></script>
+<script defer src="/js/main.js?v=58667db3"></script>
+<script defer src="/js/fx.js?v=e709d7cc"></script>
 </body>
 </html>

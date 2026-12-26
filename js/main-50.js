@@ -246,45 +246,6 @@ if (!hasGsap || reduce) {
   addEventListener('load', () => ScrollTrigger.refresh());
 }
 
-// Custom cursor: exact dot + trailing ring that reacts to what it is over
-if (fine && !reduce) {
-  const dot = document.createElement('div'); dot.className = 'cursor-dot';
-  const ring = document.createElement('div'); ring.className = 'cursor-ring'; ring.innerHTML = '<span></span>';
-  document.body.append(dot, ring);
-  const label = ring.querySelector('span');
-  let mx = -100, my = -100, rx = -100, ry = -100;
-  addEventListener('mousemove', (e) => {
-    mx = e.clientX; my = e.clientY;
-    dot.style.transform = `translate(${mx}px, ${my}px)`;
-    document.documentElement.classList.add('has-cursor');
-  });
-  document.addEventListener('mouseleave', () => document.documentElement.classList.remove('has-cursor'));
-  addEventListener('mousedown', () => ring.classList.add('down'));
-  addEventListener('mouseup', () => ring.classList.remove('down'));
-  const loop = () => {
-    rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16;
-    ring.style.transform = `translate(${rx}px, ${ry}px)`;
-    requestAnimationFrame(loop);
-  };
-  loop();
-  const state = (el) => {
-    if (!el) return;
-    const dk = !!el.closest('.dark, .video, .booking-wrap') && !el.closest('.btn-light');
-    dot.classList.toggle('dk', dk); ring.classList.toggle('dk', dk);
-    ring.classList.remove('hover', 'label'); dot.classList.remove('hide');
-    const pinned = innerWidth > 980;
-    if (el.closest('#videoBox')) { label.textContent = 'Play'; ring.classList.add('label'); dot.classList.add('hide'); }
-    else if (el.closest('a, button, summary')) { ring.classList.add('hover'); dot.classList.add('hide'); }
-    else if (pinned && el.closest('.sys-card')) { label.textContent = 'Scroll'; ring.classList.add('label'); dot.classList.add('hide'); }
-  };
-  document.addEventListener('mouseover', (ev) => state(ev.target));
-  let queued = false;
-  addEventListener('scroll', () => {
-    if (queued) return; queued = true;
-    requestAnimationFrame(() => { queued = false; state(document.elementFromPoint(mx, my)); });
-  }, { passive: true });
-}
-
 // Hero: floating particles that drift upward and link when close
 const cvs = document.getElementById('particles');
 if (cvs && !reduce) {

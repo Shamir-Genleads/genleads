@@ -1,24 +1,6 @@
 // Scroll effects and small interactions for About, How it works, FAQ, Contact and legal pages
 (() => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const gs = window.gsap && window.ScrollTrigger && !calm;
-
-  // About: words light up as you scroll
-  document.querySelectorAll('.word-reveal').forEach((el) => {
-    el.innerHTML = el.textContent.trim().split(/\s+/).map((w) => `<span class="w">${w}</span>`).join(' ');
-    if (gs) gsap.to(el.querySelectorAll('.w'), { opacity: 1, ease: 'none', stagger: 0.1, scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 45%', scrub: true } });
-    else el.querySelectorAll('.w').forEach((w) => { w.style.opacity = 1; });
-  });
-
-  // About: earlier cards shrink slightly as the next one stacks on top
-  if (gs) {
-    const cards = gsap.utils.toArray('.stack-card');
-    cards.forEach((c, i) => {
-      if (i === cards.length - 1) return;
-      gsap.to(c, { scale: 0.94 - (cards.length - i) * 0.01, ease: 'none',
-        scrollTrigger: { trigger: cards[i + 1], start: 'top bottom', end: 'top 25%', scrub: true } });
-    });
-  }
 
   // How it works: line fills with scroll and each stage lights up
   const journey = document.getElementById('journey');

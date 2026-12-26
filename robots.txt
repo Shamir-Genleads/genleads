@@ -3,18 +3,19 @@ Allow: /
 Disallow: /tools/
 Disallow: /brand/
 
-# AI search crawlers are welcome
+# AI search crawlers are welcome. They follow the same rules as everyone else.
 User-agent: GPTBot
-Allow: /
 User-agent: OAI-SearchBot
-Allow: /
+User-agent: ChatGPT-User
 User-agent: PerplexityBot
-Allow: /
 User-agent: ClaudeBot
-Allow: /
+User-agent: Claude-SearchBot
 User-agent: Google-Extended
 Allow: /
+Disallow: /tools/
+Disallow: /brand/
 
-Disallow: /preview-
+# The /preview- pages are not blocked here on purpose: they carry a noindex tag,
+# and a crawler has to be able to open a page to see that tag.
 
 Sitemap: https://www.genleadsagency.com/sitemap.xml
