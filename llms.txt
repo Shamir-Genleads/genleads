@@ -19,6 +19,15 @@ Free 30-minute audit on Google Meet, then system design, build, testing and laun
 ## Who we work with
 Real estate, property management, resorts and hospitality, clinics and healthcare, dental, salons and spas, software companies, restaurants, e-commerce, education and coaching, automotive, gyms and professional services.
 
+## Common questions
+- **What does GenLeads do?** GenLeads is an AI automation agency in Tamil Nadu, India, founded by Mohamed Shamir. We build AI agents that answer every lead in under 60 seconds, custom CRMs, invoice and payment automation, review collection and websites, for businesses in India, the UAE and other countries.
+- **How much does it cost?** Services get a fixed quote after a free 30-minute audit. GenCRM and GenFlow have free plans; paid plans of both start at ₹499 a month.
+- **How long does setup take?** Most systems go live in 7 to 10 days after the audit. Websites take 1 to 2 weeks.
+- **Does the AI guess when it does not know?** No. It answers only from information the business approves. If unsure, it collects the lead's details and alerts the team.
+- **Who owns the accounts and data?** The client. Everything is set up in the client's name, with no lock-in, and ongoing support is month to month.
+- **How do GenCRM and Speed to Lead connect to WhatsApp?** Speed to Lead uses the official WhatsApp Business API on the client's existing number. GenCRM connects as a linked device, like WhatsApp Web, and is not WhatsApp's official business service.
+- **Should I choose GenCRM or the Custom CRM service?** GenCRM is ready-made and can be used the same day. Custom CRM is built by the GenLeads team around the way the business sells.
+
 ## Key pages
 - [Home](https://www.genleadsagency.com/)
 - [Book a free business audit](https://www.genleadsagency.com/audit)
