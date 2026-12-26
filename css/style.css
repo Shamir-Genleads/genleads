@@ -21,7 +21,8 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-#services, #video, #how, #industries, #audit { scroll-margin-top: 64px; }
+#services, #video, #how, #audit { scroll-margin-top: 64px; }
+#industries { scroll-margin-top: 100px; }
 body { margin: 0; font-family: var(--body); color: var(--ink); background: var(--bg); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
@@ -73,7 +74,7 @@ h1 em, h2 em { color: var(--emerald); }
 
 /* Aurora / grain / grid backgrounds */
 .aurora { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-.aurora i { position: absolute; border-radius: 50%; opacity: .55; background: radial-gradient(closest-side, currentColor 25%, transparent); transform: scale(1.25); }
+.aurora i { position: absolute; border-radius: 50%; opacity: .55; background: radial-gradient(closest-side, currentColor, transparent); transform: scale(1.25); }
 .aurora .a1 { width: 60vw; height: 60vw; max-width: 900px; max-height: 900px; color: #0FA968; top: -30%; right: -10%; }
 .aurora .a2 { width: 45vw; height: 45vw; max-width: 700px; max-height: 700px; color: #1E6B8F; bottom: -35%; left: -10%; opacity: .35; }
 .aurora .a3 { width: 35vw; height: 35vw; max-width: 520px; max-height: 520px; color: #5EEAA8; top: 30%; left: 35%; opacity: .22; }
@@ -287,7 +288,7 @@ h1 em, h2 em { color: var(--emerald); }
   .seq [data-step] { opacity: 1 !important; transform: none !important; }
   .statement .w { opacity: 1; }
 }
-@media (min-width: 981px) and (prefers-reduced-motion: reduce) { .system .system-viewport { overflow-x: auto; } }
+@media (min-width: 981px) and (prefers-reduced-motion: reduce) { .system .system-viewport { overflow-x: auto; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.3) transparent; } .system .progress { display: none; } }
 
 /* Responsive */
 @media (max-width: 1100px) {
@@ -342,7 +343,7 @@ h1 em, h2 em { color: var(--emerald); }
 
 /* Ambient background for the light sections */
 .bg-fx { position: fixed; inset: 0; z-index: -2; pointer-events: none; overflow: hidden; background: #FBFDFC; }
-.bg-fx i { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, currentColor 25%, transparent); transform: scale(1.25); }
+.bg-fx i { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, currentColor, transparent); transform: scale(1.25); }
 .bg-fx .b1 { width: 55vw; height: 55vw; color: #CFF3DF; top: -15%; left: -15%; opacity: .55; }
 .bg-fx .b2 { width: 45vw; height: 45vw; color: #D7ECF2; bottom: -20%; right: -10%; opacity: .5; }
 .bg-fx .b3 { width: 30vw; height: 30vw; color: #E6F8D9; top: 40%; left: 45%; opacity: .4; }
@@ -503,12 +504,13 @@ h2 { margin-bottom: clamp(36px, 4.5vw, 60px); }
 /* Homepage mini booking calendar (interactive) */
 .bk-cal button, .bk-slots button { font: inherit; border: 0; cursor: pointer; background: transparent; color: var(--ink); transition: background .2s, color .2s, box-shadow .2s, transform .2s; }
 .bk-cal button { padding: 8px 0; border-radius: 10px; font-size: 14px; font-variant-numeric: tabular-nums; }
-.bk-cal button:hover:not(:disabled) { background: var(--mint-soft); }
+.bk-cal button:hover:not(:disabled):not(.sel) { background: var(--mint-soft); }
 .bk-cal button:disabled { color: #C3CCC7; cursor: default; }
 .bk-cal button.sel { background: var(--emerald); color: #fff; font-weight: 600; transform: scale(1.04); }
 .bk-cal button.today::after { content: ""; display: block; width: 4px; height: 4px; margin: 2px auto 0; border-radius: 50%; background: currentColor; opacity: .6; }
 .bk-slots button { font-size: 12px; padding: 10px 0; border: 1px solid var(--line); border-radius: 12px; font-variant-numeric: tabular-nums; }
 .bk-slots button:hover { border-color: var(--emerald); color: var(--emerald); }
+.bk-slots button:disabled { color: #C3CCC7; border-color: var(--line); cursor: default; }
 .bk-slots button.sel { background: var(--emerald); border-color: var(--emerald); color: #fff; font-weight: 600; }
 .bk-book { width: 100%; margin-top: 18px; }
 .bk-book.ready { animation: bkPulse 1.6s ease-in-out 2; }
@@ -530,6 +532,52 @@ h2 { margin-bottom: clamp(36px, 4.5vw, 60px); }
 @media (max-width: 640px) { .logo img { height: 38px; } }
 .video .vsl { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--forest); }
 .video-poster { pointer-events: none; }
-.video-poster::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,35,26,0) 62%, rgba(5,35,26,.85)); }
+/* Covers the logo in the poster picture, so the play button and title stay readable */
+.video-poster::before { content: ""; position: absolute; inset: 0; background: radial-gradient(90% 120% at 80% 0%, #0A7D4F, var(--forest) 65%); }
 .video-poster > * { position: relative; }
 .video.is-playing .video-poster, .video.is-playing .play { display: none; }
+
+/* ---------- Phone and tablet menu ---------- */
+.nav-toggle { display: none; }
+@media (max-width: 980px) {
+  .nav-inner { gap: 8px; }
+  .nav-inner > .btn { margin-left: auto; }
+  .nav-toggle { display: grid; place-items: center; flex: none; width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+  .nav-toggle span, .nav-toggle span::before, .nav-toggle span::after { display: block; width: 22px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .2s; }
+  .nav-toggle span { position: relative; }
+  .nav-toggle span::before, .nav-toggle span::after { content: ""; position: absolute; left: 0; }
+  .nav-toggle span::before { top: -7px; }
+  .nav-toggle span::after { top: 7px; }
+  .menu-open .nav-toggle span { background: transparent; }
+  .menu-open .nav-toggle span::before { transform: translateY(7px) rotate(45deg); }
+  .menu-open .nav-toggle span::after { transform: translateY(-7px) rotate(-45deg); }
+  .nav.menu-open .nav-links { display: grid; gap: 0; position: absolute; top: calc(100% + 4px); left: 12px; right: 12px; max-height: calc(100dvh - 96px); overflow-y: auto; padding: 8px 20px; border-radius: 20px; background: #fff; color: var(--ink); opacity: 1; font-size: 17px; box-shadow: 0 24px 60px -12px rgba(5,35,26,.45); }
+  .nav-links a { padding: 14px 0; }
+  .nav-links a + a { border-top: 1px solid var(--line); }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 640px) {
+  .aurora .a3, .bg-fx .b3 { display: none; }
+  .wa-float { width: 52px; height: 52px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+  .wa-float svg { width: 26px; }
+  /* 16px stops iPhones from zooming in when the field is tapped */
+  .ft-form { max-width: none; }
+  .ft-form input { font-size: 16px; min-height: 40px; }
+  .video-poster { padding: 18px 20px; }
+  .vp-title { font-size: clamp(15px, 5vw, 20px); max-width: none; letter-spacing: -.02em; }
+  .vp-time { margin-top: 4px; }
+  .play { top: 40%; width: 64px; height: 64px; margin: -32px 0 0 -32px; }
+  .deal b, .deal span { white-space: normal; }
+}
+@media (max-width: 400px) {
+  .nav .logo img { width: 128px; height: auto; }
+  .nav .btn-sm { padding: 9px 12px; font-size: 13px; }
+  .booking { padding: 18px 14px; }
+  .bk-cal { gap: 2px; }
+}
+@media (max-width: 360px) {
+  .nav .logo img { width: 112px; }
+  .nav .btn-sm { padding: 9px 10px; font-size: 12px; white-space: nowrap; }
+  .actions .btn { padding-inline: 18px; white-space: nowrap; }
+}

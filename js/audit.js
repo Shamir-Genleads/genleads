@@ -93,7 +93,7 @@ function show(i, dir = 1) {
 
 nextBtn.addEventListener('click', () => {
   if (!validate(current)) return;
-  if (current < steps.length - 1) { show(current + 1); saveDraft(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  if (current < steps.length - 1) { show(current + 1); saveDraft(); document.querySelector('.audit-card').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   else submit();
 });
 backBtn.addEventListener('click', () => current > 0 && show(current - 1, -1));
@@ -130,3 +130,6 @@ async function submit() {
 
 loadDraft();
 show(current);
+
+// Coming back with the browser's Back button: the page is restored as it was, so free the button again
+addEventListener('pageshow', (e) => { if (e.persisted) { nextBtn.disabled = false; nextBtn.textContent = current === steps.length - 1 ? 'Continue to booking' : 'Continue'; } });

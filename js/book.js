@@ -7,7 +7,10 @@ const BOOKING_KEY = 'genleads-audit-booking';
 const read = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 const lead = read(LEAD_KEY) || {};
-const pref = read('genleads-audit-pref');
+const saved = read('genleads-audit-pref');
+const now = new Date();
+const todayKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+const pref = saved && saved.date >= todayKey ? saved : null; // forget a date that has passed
 const first = (lead.name || '').split(' ')[0];
 
 // Visitors who came from the ad landing page edit their details there
@@ -44,6 +47,7 @@ function goConfirmed(detail) {
   const d = detail && (detail.data || detail);
   const start = d && (d.startTime || d.date || (d.booking && d.booking.startTime));
   write(BOOKING_KEY, { name: lead.name || '', business: lead.business || '', email: lead.email || '', start: start || null });
+  try { localStorage.removeItem('genleads-audit-pref'); } catch {}
   location.href = '/thank-you';
 }
 
