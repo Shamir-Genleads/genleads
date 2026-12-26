@@ -75,6 +75,7 @@
 .rt-stars button:hover { transform: scale(1.15); }
 .rt-stars button.on { color: #FBBF24; }
 .rt-hint { text-align: center; font-size: 13px; color: var(--muted); }
+.rt-out[hidden] { display: none; }
 .rt-out { display: flex; gap: 14px; align-items: flex-start; border-radius: 18px; padding: 16px; margin-top: 8px; animation: outIn .5s var(--ease); }
 .rt-out span { width: 40px; height: 40px; border-radius: 12px; background: #fff; display: grid; place-items: center; flex: none; }
 .rt-out svg { width: 24px; height: 24px; }

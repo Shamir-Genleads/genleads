@@ -1,4 +1,4 @@
-// Ad landing page form: qualifies the lead. Ad budget of ₹10,000 or more continues to /book; under ₹10,000 gets a polite close.
+// Ad landing page form: saves the lead, marks an ad budget under ₹10,000 as not qualified, then opens WhatsApp.
 const WEBHOOK_URL = 'https://n8n.genleadsagency.com/webhook/genleads-website-audit'; // n8n webhook: receives every submission (qualified or not) as JSON
 
 const form = document.getElementById('lpForm');
@@ -56,11 +56,13 @@ document.querySelectorAll('.chips').forEach((group) => {
 });
 function chipValue(g) { return [...g.querySelectorAll('button.on')].map((b) => b.textContent.trim()); }
 
-function collect() {
+// visibleOnly: answers to questions that are hidden again do not count
+function collect(visibleOnly = false) {
   const data = {};
-  form.querySelectorAll('input, select, textarea').forEach((el) => { data[el.name] = el.value.trim(); });
+  const skip = (el) => visibleOnly && el.closest('.field[hidden]');
+  form.querySelectorAll('input, select, textarea').forEach((el) => { data[el.name] = skip(el) ? '' : el.value.trim(); });
   form.querySelectorAll('.chips').forEach((g) => {
-    const v = chipValue(g);
+    const v = skip(g) ? [] : chipValue(g);
     data[g.dataset.name] = g.classList.contains('multi') ? v : (v[0] || '');
   });
   return data;
@@ -125,7 +127,7 @@ function show(i, dir = 1) {
 
 nextBtn.addEventListener('click', () => {
   if (!validate(current)) return;
-  if (current < steps.length - 1) { show(current + 1); saveDraft(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  if (current < steps.length - 1) { show(current + 1); saveDraft(); document.querySelector('.audit-card').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   else submit();
 });
 backBtn.addEventListener('click', () => current > 0 && show(current - 1, -1));
@@ -134,7 +136,7 @@ form.addEventListener('keydown', (e) => {
 });
 
 async function submit() {
-  const d = collect();
+  const d = collect(true);
   // Bots fill the hidden field: pretend it worked and send nothing
   if (d.hp) { store.del(DRAFT_KEY); document.getElementById('formView').hidden = true; document.getElementById('softView').hidden = false; return; }
   delete d.hp;
@@ -169,7 +171,9 @@ async function submit() {
   // Pages with data-next send the visitor to a page instead of WhatsApp (they book themselves)
   if (NEXT) { location.href = NEXT; return; }
   const problems = d.problems && d.problems.length ? d.problems.join(', ') : 'your services';
-  const adLine = d.needAds === 'Yes' ? `My monthly ad budget is ${d.adBudget}.` : "I don't need advertising right now.";
+  // The lead management form asks for the budget without asking needAds first
+  const adLine = d.adBudget ? `My monthly ad budget is ${d.adBudget}.`
+    : d.needAds === 'Maybe later' ? 'I may want advertising later.' : "I don't need advertising right now.";
   const text = `Hi GenLeads, I'm ${d.name} from ${d.business}. I'm interested in ${problems}. ${adLine}`;
   location.href = 'https://wa.me/918667480588?text=' + encodeURIComponent(text);
 }
@@ -182,3 +186,6 @@ if (new URLSearchParams(location.search).get('need') === 'review' && form.queryS
   syncSite();
 }
 show(current);
+
+// Coming back with the browser's Back button: the page is restored as it was, so free the button again
+addEventListener('pageshow', (e) => { if (e.persisted) { nextBtn.disabled = false; nextBtn.textContent = SEND_LABEL; } });

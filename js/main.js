@@ -75,7 +75,7 @@ if (track) {
   const bar = document.getElementById('sysProgress');
   const cards = [...track.querySelectorAll('.sys-card')];
   const wide = matchMedia('(min-width: 981px)');
-  let i = 0, timer = null, visible = false;
+  let i = 0, timer = null, visible = false, held = false;
   const show = (n) => {
     i = n;
     const c = cards[i];
@@ -87,10 +87,22 @@ if (track) {
     timer = null;
     if (!wide.matches || reduce) { track.style.transform = ''; return; }
     show(i);
-    if (visible) timer = setInterval(() => show((i + 1) % cards.length), 3000);
+    if (visible && !held) timer = setInterval(() => show((i + 1) % cards.length), 3000);
   };
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }, { threshold: 0.4 }).observe(vp);
   addEventListener('resize', sync);
+  // Tabbing to a link makes the browser scroll this box, which would push the cards off-centre
+  vp.addEventListener('scroll', () => { if (wide.matches && !reduce) vp.scrollLeft = 0; });
+  // Hold still while someone is reading or using a card
+  const hold = (on) => { held = on; sync(); };
+  vp.addEventListener('mouseenter', () => hold(true));
+  vp.addEventListener('mouseleave', () => hold(false));
+  vp.addEventListener('focusin', (e) => {
+    const n = cards.indexOf(e.target.closest('.sys-card'));
+    if (n >= 0) i = n;
+    hold(true);
+  });
+  vp.addEventListener('focusout', () => hold(false));
   sync();
 }
 
@@ -113,8 +125,18 @@ if (track) {
     b.disabled = d < today || d.getDay() === 0;
     if (d.getTime() === today.getTime()) b.classList.add('today');
     b.setAttribute('aria-label', d.toDateString());
-    b.addEventListener('click', () => { day = d; cal.querySelectorAll('button').forEach((x) => x.classList.toggle('sel', x === b)); update(); });
+    b.addEventListener('click', () => { day = d; closePast(); cal.querySelectorAll('button').forEach((x) => x.classList.toggle('sel', x === b)); update(); });
     cal.appendChild(b);
+  }
+  // Times that have already passed today cannot be picked
+  function closePast() {
+    const now = new Date();
+    slots.forEach((b) => {
+      const [h, m] = b.dataset.t.split(':');
+      const at = new Date(day); at.setHours(+h, +m);
+      b.disabled = at <= now;
+      if (b.disabled && time === b.dataset.t) { time = null; b.classList.remove('sel'); }
+    });
   }
   const first = new Date(monday), last = new Date(monday); last.setDate(monday.getDate() + 13);
   const mName = (d) => d.toLocaleDateString(undefined, { month: 'long' });
@@ -129,6 +151,8 @@ if (track) {
       const y = day.getFullYear(), m = String(day.getMonth() + 1).padStart(2, '0'), dd = String(day.getDate()).padStart(2, '0');
       try { localStorage.setItem('genleads-audit-pref', JSON.stringify({ date: `${y}-${m}-${dd}`, time, label })); } catch {}
     } else {
+      book.textContent = 'Book now';
+      book.classList.remove('ready');
       note.textContent = day ? 'Now pick a time.' : 'Pick a date and time. Reminders are sent on WhatsApp.';
     }
   }

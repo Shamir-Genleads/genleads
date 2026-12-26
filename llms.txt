@@ -25,7 +25,7 @@ Real estate, property management, resorts and hospitality, clinics and healthcar
 - **How long does setup take?** Most systems go live in 7 to 10 days after the audit. Websites take 1 to 2 weeks.
 - **Does the AI guess when it does not know?** No. It answers only from information the business approves. If unsure, it collects the lead's details and alerts the team.
 - **Who owns the accounts and data?** The client. Everything is set up in the client's name, with no lock-in, and ongoing support is month to month.
-- **How do GenCRM and Speed to Lead connect to WhatsApp?** Speed to Lead uses the official WhatsApp Business API on the client's existing number. GenCRM connects as a linked device, like WhatsApp Web, and is not WhatsApp's official business service.
+- **How do GenCRM and Speed to Lead connect to WhatsApp?** Speed to Lead uses the official WhatsApp Business API on the client's existing number. GenCRM connects as a linked device, like WhatsApp Web, from the Pro plan, and is not WhatsApp's official business service.
 - **Should I choose GenCRM or the Custom CRM service?** GenCRM is ready-made and can be used the same day. Custom CRM is built by the GenLeads team around the way the business sells.
 
 ## Key pages
